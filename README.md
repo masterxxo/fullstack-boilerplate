@@ -44,9 +44,18 @@ pnpm dev
 
 ## Scripts
 
-| Command          | Description                          |
-| ---------------- | ------------------------------------ |
-| `pnpm dev`       | web-template + api-template together |
-| `pnpm build`     | build all packages and apps          |
-| `pnpm lint`      | ESLint                               |
-| `pnpm typecheck` | type checking (tsc --noEmit)         |
+| Command           | Description                                  |
+| ----------------- | -------------------------------------------- |
+| `pnpm dev`        | web-template + api-template together         |
+| `pnpm build`      | build all packages and apps                  |
+| `pnpm lint`       | ESLint                                        |
+| `pnpm typecheck`  | type checking (tsc --noEmit)                 |
+| `pnpm base:check` | preview boilerplate updates (in a project)   |
+| `pnpm base:pull`  | merge boilerplate updates (in a project)     |
+
+## Using this as a boilerplate
+
+This is a **living boilerplate**: start new projects from it and keep improving it in
+both directions. Create projects with `git clone` (not `cp -R`) so they share history
+and can sync. See [`docs/BOILERPLATE.md`](docs/BOILERPLATE.md) for the full workflow
+(starting a project, pulling updates, backporting improvements, commit conventions).

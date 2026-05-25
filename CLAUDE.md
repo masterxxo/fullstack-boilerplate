@@ -58,6 +58,26 @@ Build order / dependency direction: `tsconfig` → `eslint-config` → `db` → 
 - **`pnpm.onlyBuiltDependencies`** (root) whitelists `esbuild`/`sharp`/`unrs-resolver` because pnpm 10 blocks postinstall scripts by default (esbuild binary is required for tsx). After changing it, run `pnpm rebuild <pkg>`.
 - Strict TS includes `noUncheckedIndexedAccess` — array/index access is `T | undefined`; guard accordingly. No `any` (ESLint `no-explicit-any: error`).
 
+## Keeping the boilerplate in sync (rule)
+
+This repo is a **living boilerplate** that other projects are cloned from. Improvements
+must be able to flow both ways. The full workflow is in [`docs/BOILERPLATE.md`](docs/BOILERPLATE.md);
+the operational rule for Claude:
+
+- **In a derived project** (origin ≠ the boilerplate): when you build something
+  **generic and reusable** — a bug fix, a shared helper, an `@repo/*` improvement, a
+  config/tooling change not tied to this project's domain — **flag it as backport-worthy
+  and offer to upstream it.** Put such work in its own commit prefixed `base:` so it is
+  easy to find later (`git log --oneline --grep '^base:'`). Domain/business code stays
+  local and uses `app:`.
+- **In the boilerplate itself** (this repo): keep every change **generic** (no
+  project-specific names, env, or domain logic), add a `CHANGELOG.md` entry, and run
+  `pnpm typecheck && pnpm build` before committing.
+- Pulling boilerplate updates into a project: `pnpm base:check` (preview) then
+  `pnpm base:pull` (merge). New projects must be created via `git clone` (shared history),
+  not `cp -R`, or merges won't be clean.
+- Heuristic for where code belongs: *if you'd want it in the next project too, it's `base:`.*
+
 ## Environment
 
 `DATABASE_URL` (Neon Postgres), `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `GITHUB_CLIENT_ID/SECRET`, `ALLOWED_ORIGINS`, plus `NEXT_PUBLIC_AUTH_URL`/`NEXT_PUBLIC_API_URL` (web) and `PORT` (api). Templates: `apps/web-template/.env.local.example`, `apps/api-template/.env.example`. The DB client warns (does not throw) when `DATABASE_URL` is missing so builds work without a live DB.
